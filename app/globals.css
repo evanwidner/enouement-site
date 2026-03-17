@@ -1,0 +1,122 @@
+/* ═══════════════════════════════════════════════════════════
+   Énouement Design System — Global Styles
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Surfaces */
+  --surface-white: #faf8f4;
+  --surface-cream: #f5f1e8;
+  --surface-stage: #eae5da;
+  --surface-dark: #1a1712;
+  --surface-void: #111009;
+
+  /* Ink */
+  --ink-primary: #1a1712;
+  --ink-secondary: #3e3a32;
+  --ink-tertiary: #7a7264;
+  --ink-muted: #b0a890;
+  --ink-ghost: #d4cfc4;
+
+  /* Black */
+  --black: #0a0a0a;
+
+  /* Gold */
+  --gold-deep: #8a6e3a;
+  --gold-mid: #b8945a;
+  --gold-glow: rgba(168, 134, 78, 0.55);
+  --gold-glow-soft: rgba(168, 134, 78, 0.12);
+
+  /* Borders */
+  --border: #ddd8cc;
+  --border-dark: rgba(255, 255, 255, 0.06);
+
+  /* Semantic */
+  --rose: #c8877a;
+  --sage: #7a9e87;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  height: 100%;
+}
+
+body {
+  background: var(--surface-dark);
+  color: var(--ink-tertiary);
+  font-family: 'EB Garamond', serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Animations */
+@keyframes enouementRise {
+  from { opacity: 0; transform: translateY(9px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes enouementAppear {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes enouementRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes enouementArc {
+  0%   { stroke-dashoffset: 377; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-tertiary);
+}
+
+/* ═══════════════════════════════════════════
+   Responsive
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  body { cursor: auto !important; }
+}
+
+@media (max-width: 768px) {
+  main {
+    margin-left: 0 !important;
+  }
+  aside {
+    display: none !important;
+  }
+  section {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+  footer {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
